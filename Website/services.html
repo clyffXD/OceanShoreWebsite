@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <title>Services - Oceanshore Beach Resort</title>
+    <style>
+        /* Ocean-themed colors */
+        body {
+            background-color: #e0f7fa; /* Light blue background */
+            color: #00796b; /* Dark teal text */
+            font-family: Arial, sans-serif;
+        }
+       
+        /* Style for Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+
+        .modal-content {
+            background-color: #ffffff; /* White background for modal */
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #00796b; /* Darker teal border */
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+
+
+        .close {
+            color: #00796b; /* Darker teal for close button */
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        .close:hover,
+        .close:focus {
+            color: #004d40; /* Darker color on hover */
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        .service-image {
+            width: 500px;
+            height: 275px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #00796b; /* Darker teal border */
+        }
+
+
+        .service-item {
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+        }
+
+
+        .service-item p {
+            color: #00796b; /* Darker teal text */
+            font-weight: bold;
+        }
+
+
+        /* Package table styles */
+        .package-table {
+            width: 60%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+
+        .package-table th, .package-table td {
+            border: 1px solid #00796b; /* Darker teal border */
+            padding: 15px;
+            text-align: center;
+        }
+
+
+        .package-table th {
+            background-color: #00796b; /* Darker teal background */
+            color: white;
+        }
+
+
+        .package-table td {
+            background-color: #b2ebf2; /* Light cyan background */
+        }
+
+
+        .package-section {
+            margin-top: 30px;
+        }
+
+
+        .package-section h3 {
+            color: #00796b; /* Darker teal for section headers */
+            margin-bottom: 10px;
+        }
+
+
+        header {
+            background-color: #004d40; /* Dark teal header */
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            position: relative; /* For positioning leaves */
+        }
+
+
+        header ul {
+            list-style-type: none;
+            padding: 0;
+            z-index: 999;
+        }
+
+
+        header ul li {
+            display: inline;
+            margin: 0 15px;
+            z-index: 999;
+        }
+
+
+        header ul li a {
+            color: white;
+            text-decoration: none;
+            z-index: 999;
+        }
+
+
+        header ul li a:hover {
+            text-decoration: underline;
+        }
+
+
+        footer {
+            background-color: #004d40; /* Dark teal footer */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="businessname">
+            <a href="home.html" style="text-decoration: none; color: inherit;">
+                Oceanshore Beach Resort
+            </a>
+        </h1>
+        <nav>
+            <ul>
+                <li><a href="home.html"><b>Home</b></a></li>
+                <li><a href="services.html"><b>Services</b></a></li>
+                <li><a href="aboutus.html"><b>About Us</b></a></li>
+                <li><a href="gallery.html"><b>Gallery</b></a></li>
+                <li><a href="FAQ.html"><b>FAQ</b></a></li>
+                <li><a href="adminpage.html"><b>Log in</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <section id="services" class="servicesoffered">
+            <h2>SERVICES OFFERED</h2>
+            <div class="service-images">
+                <!-- Service Item 1 -->
+                <div class="service-item">
+                    <img class="service-image" src="kubo.jpeg" alt="Kubo" onclick="openModal('kubo')">
+                    <p>Kubo Rentals</p>
+                </div>
+                <!-- Service Item 2 -->
+                <div class="service-item">
+                    <img class="service-image" src="hotel.jpeg" alt="Hotel" onclick="openModal('hotel')">
+                    <p>Hotel Rooms</p>
+                </div>
+                <!-- Service Item 3 -->
+                <div class="service-item">
+                    <img class="service-image" src="pool2.jpg" alt="" onclick="openModal('pool2')">
+                    <p>Swimming Pools</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Modal for Kubo -->
+        <div id="kuboModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('kubo')">&times;</span>
+                <h2>Kubo Rentals</h2>
+                <p>Perfect for relaxing by the beach. Our kubo rentals are equipped with all the amenities you need to enjoy a peaceful time by the shore.</p>
+            </div>
+        </div>
+
+
+        <!-- Modal for Hotel -->
+        <div id="hotelModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('hotel')">&times;</span>
+                <h2>Hotel Rooms</h2>
+                <p>Our hotel rooms offer comfort and luxury. Whether you're on a short stay or a long vacation, we have the perfect space for you.</p>
+            </div>
+        </div>
+
+
+        <!-- Modal for Swimming Pool -->
+        <div id="pool2Modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('pool2')">&times;</span>
+                <h2>Swimming Pool</h2>
+                <p>Take a refreshing dip in our well-maintained swimming pool. It's a perfect way to relax and enjoy your time with family and friends.
+                    <br> ADULT POOL SIZE: 20X40
+                    <br> Depth: 5.5 Feet
+
+
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Package Rates Table -->
+        <section id="package-rates" class="package-rates">
+            <h2 style="text-align: center;">Package Rates Day Time</h2>
+
+
+            <!-- Package Rate Daytime -->
+            <div class="package-section">
+                <table class="package-table">
+                    <thead>
+                        <tr>
+                            <th>Guests</th>
+                            <th>Inclusions</th>
+                            <th>(₱)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15</td>
+                            <td>Use of adult and kids pools & standard cottage</td>
+                            <td>2000</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>Use of adult and kids pools & one cottage with rooms</td>
+                            <td>3000</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>Use of adult and kids pools, one cottage with rooms, and one standard cottage</td>
+                            <td>6500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <h2 style="text-align: center;">Package Rates Overnight</h2>
+        <!-- Package Rate Overnight -->
+        <div class="package-section">
+            <table class="package-table">
+                <thead>
+                    <tr>
+                        <th>Guests</th>
+                        <th>Inclusions</th>
+                        <th>(₱)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15</td>
+                        <td>Use of adult and kids pools & two cottages with rooms</td>
+                        <td>5500</td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td>Use of adult and kids pools, three cottages with rooms, and standard kubo</td>
+                        <td>8250</td>
+                    </tr>
+                    <tr>
+                        <td>50</td>
+                        <td>Use of adult and kids pools, three cottages with rooms, and one air conditioned hotel room</td>
+                        <td>10500</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+                <!-- Amenities Section -->
+                <section id="amenities" class="amenities-section">
+                    <h2 style="text-align: center;">Amenities</h2>
+       
+                    <div class="package-section">
+                        <table class="package-table">
+                            <thead>
+                                <tr>
+                                    <th>Amenities</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Function Hall</td>
+                                </tr>
+                                <tr>
+                                    <td>Hotel Air Conditioned Rooms</td>
+                                </tr>
+                                <tr>
+                                    <td>Cottages with Rooms</td>
+                                </tr>
+                                <tr>
+                                    <td>Adults and Kids Pool Access</td>
+                                </tr>
+                                <tr>
+                                    <td>Free Wifi</td>
+                                </tr>
+                                <tr>
+                                    <td>Ample Parking</td>
+                                </tr>
+                                <tr>
+                                    <td>Karaoke</td>
+                                </tr>
+                                <tr>
+                                    <td>Beach Front</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+       
+    </main>
+
+
+    <footer>
+        <p>&copy; Oceanshore Beach Resort</p>
+    </footer>
+
+
+    <script>
+        // Open modal
+function openModal(service) {
+    document.getElementById(service + "Modal").style.display = "block";
+}
+
+
+// Close modal
+function closeModal(service) {
+    document.getElementById(service + "Modal").style.display = "none";
+}
+
+
+// Close modal when clicking outside the content
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+});
+    </script>
+</body>
+</html>
+

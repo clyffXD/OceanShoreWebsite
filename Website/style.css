@@ -1,0 +1,471 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    color: #333333;
+    background-color: #f8f9fa; /* Light background for contrast */
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    height: 100vh;
+    background-image:url(FinalHomePagepicture.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5); /* Subtle inner shadow */
+    background-color: white;
+    
+}
+
+.navbar {
+    font: bold;
+    position: fixed;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Shadow for navbar */
+    background-color: white;
+}
+
+.navbar h1 {
+    color: black; /* Bright blue */
+    font-family: 'Cursive', sans-serif;
+    font-size: 24px; /* Increased font size */
+}
+
+.navbar h1:hover {
+    color: #00bfff; /* Lighter blue on hover */
+    text-shadow: 0 0 5px #00bfff; /* Subtle glow effect */
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin: 0 15px;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: black; /* Bright blue */
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: color 0.3s, text-shadow 0.3s; /* Added text-shadow transition */
+}
+
+.navbar ul a:hover {
+    color: #00bfff; /* Lighter blue on hover */
+    text-shadow: 0 0 5px #00bfff; /* Subtle glow effect */
+}
+
+/* Content Section */
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff; /* Ensures text remains visible on dark background */
+}
+
+/* Header */
+
+
+.content h1 {
+    font-size: 90px; /* Larger font for impact */
+    background: linear-gradient(45deg,
+    #ff0000, rgba(255, 0, 255, 0)) rgb(0, 60, 255);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Playfair Display', serif; /* Elegant, classic font */
+    
+}
+
+/* Paragraph Text */
+.content p {
+    color: #7FB3D5; /* Soft, muted blue for readability */
+    font-size: 24px; /* Increased font size for a more premium feel */
+    margin-bottom: 30px;
+    font-family: 'Lora', serif; /* Elegant serif font */
+    line-height: 1.6; /* More spacious for better readability */
+    max-width: 800px; /* Constrain width for optimal readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Button Styling */
+button {
+    border: 2px solid #5DADE2; /* Soft blue border */
+    border-radius: 30px; /* Rounded, elegant corners */
+    padding: 20px 40px; /* Larger padding for a more substantial button */
+    background: transparent;
+    color: #5DADE2; /* Medium blue text color */
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600; /* Slightly heavier font weight for prominence */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s; /* Smooth transition for interactivity */
+    box-shadow: 0 4px 8px rgba(93, 173, 226, 0.2); /* Light shadow for depth */
+    overflow: hidden;
+}
+
+button:hover {
+    background: #5DADE2; /* Medium blue background */
+    color: white; /* White text on hover */
+    transform: translateY(-3px); /* Lift effect for buttons */
+    box-shadow: 0 6px 12px rgba(93, 173, 226, 0.3); /* Slightly larger shadow on hover for more emphasis */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content h1 {
+        font-size: 60px; /* Reduce size for smaller screens */
+    }
+
+    .content p {
+        font-size: 18px; /* Smaller paragraph text for better readability */
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 15px 30px; /* Adjust padding for smaller devices */
+        font-size: 16px; /* Smaller font size */
+    }
+}
+
+/* About Us, Services, and Gallery Section */
+.aboutus, .servicesoffered, .gallery {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f0f8ff; /* Alice blue */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+/* About Us Info */
+.infos, .contact-info {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.infos p {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Services Section */
+.service-images {
+    display: flex;
+    justify-content: center;
+    gap: 10x;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.gallery-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.service-image {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #1e90ff; /* Bright blue */
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+.gallery-image {
+    width: calc(33.33% - 10px);
+    height: 275px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #00796b;
+    cursor: pointer; /* Indicate clickable images */
+    transition: transform 0.2s;
+}
+
+.service-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+.gallery-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+/* Map */
+.map iframe {
+    width: 100%;
+    height: 500px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content h1 {
+        font-size: 50px;
+    }
+
+    .content p {
+        font-size: 18px;
+    }
+
+    .service-image {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .gallery-image {
+        width: 250px;
+        height: 250px;
+    }
+
+    .map iframe {
+        height: 250px;
+    }
+
+    .navbar ul {
+        display: block;
+        text-align: center;
+    }
+
+    .navbar ul li {
+        margin: 10px 0;
+    }
+
+    .banner {
+        height: auto;
+    }
+
+    .content {
+        position: relative;
+        transform: none;
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content h1 {
+        font-size: 40px;
+    }
+
+    .service-image {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .gallery-image {
+        width: 200px;
+        height: 200px;
+    }
+
+    .map iframe {
+        height: 200px;
+    }
+}
+
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scrolling if needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+    padding-top: 60px;
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Soft shadow */
+}
+
+/* Close Button */
+.close {
+    position: absolute;
+    top: 45px;
+    left: 30px; 
+    color: white;
+    font-size: 60px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #f44336; /* Red close button on hover */
+}   
+
+/* Style for service items */
+.service-item {
+    text-align: center;
+    margin: 3%;
+}
+
+.service-item img {
+    cursor: pointer;
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #1e90ff; /* Bright blue */
+    transition: transform 0.3s, box-shadow 0.3s; /* Added transition */
+}
+
+.service-item img:hover {
+    transform: scale(1.05); /* Scale effect on hover */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Shadow on hover */
+}
+
+.service-item p {
+    color: #1e90ff; /* Bright blue */
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.description-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px; /* Increased padding for a more spacious feel */
+    background-color: #ffffff; /* White background for content */
+    border-radius: 15px; /* Slightly larger border radius for a softer look */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* Deeper shadow for more depth */
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Light border for a refined edge */
+}
+
+.description-content p {
+    margin-bottom: 20px; /* Increased margin for better spacing */
+    color: #34495e; /* Soft dark color for text */
+    line-height: 1.6; /* Improved line height for readability */
+}
+
+.description-image {
+    text-align: center;
+    margin: 30px 0; /* Increased margin for better separation */
+}
+
+.description-image img {
+    max-width: 80%; /* Adjusted max-width to make images smaller */
+    height: auto;
+    border-radius: 15px; /* Larger rounded corners for images */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Subtle border around images */
+    transition: transform 0.3s; /* Smooth scaling effect on hover */
+}
+
+.description-image img:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+.infos {
+    text-align: center;
+    margin: 30px 0; /* Increased margin for better separation */
+}
+
+.infos p {
+    font-size: 1.1em;
+    color: #2980b9; /* Blue color for contact info */
+    font-weight: bold; /* Bold text for emphasis */
+}
+
+.map {
+    text-align: center;
+    margin: 30px 0; /* Increased margin for better separation */
+}
+
+.map iframe {
+    border-radius: 15px; /* Larger rounded corners for map */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* Deeper shadow for map */
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Light border for a refined edge */
+}
+
+
+
+        /* New style for email and phone fields side by side */
+    .form-group.flex-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+}
+
+.form-group.flex-container input {
+width: 48%;
+}
+
+/* Modal container */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 5%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Modal content (image) */
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Navigation buttons */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    padding: 10px;
+    user-select: none;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Hover effect on buttons */
+.prev:hover, .next:hover, .close-btn:hover {
+    color: #ddd;
+}
+
+/* What our customers say */

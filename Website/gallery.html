@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <title>Gallery - Oceanshore Beach Resort</title>
+    <style>
+        
+        /* Ocean-themed colors */
+        body {
+            background-color: #e0f7fa; /* Light blue background */
+            color: #004d40; /* Dark teal text */
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: #004d40;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        header ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        header ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        header ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header ul li a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery {
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+
+        .gallery h2 {
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05); /* Slight zoom on hover */
+        }
+
+        footer {
+            background-color: #004d40; /* Dark teal footer */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        
+    
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="businessname">
+            <a href="home.html" style="text-decoration: none; color: inherit;">
+                Oceanshore Beach Resort
+            </a>
+        </h1>
+        <nav>
+            <ul>
+                <li><a href="home.html"><b>Home</b></a></li>
+                <li><a href="services.html"><b>Services</b></a></li>
+                <li><a href="aboutus.html"><b>About Us</b></a></li>
+                <li><a href="gallery.html"><b>Gallery</b></a></li>
+                <li><a href="FAQ.html"><b>FAQ</b></a></li>
+                <li><a href="adminpage.html"><b>Log in</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="gallery" class="gallery">
+            <h2>GALLERY</h2>
+            <div class="gallery-images">
+                <img class="gallery-image" src="kubo.jpeg" alt="Kubo">
+                <img class="gallery-image" src="small kubo.jpg" alt="Kubo">
+                <img class="gallery-image" src="FinalHomePagepicture.jpg" alt="Kubo">
+                <img class="gallery-image" src="pool2.jpg" alt="Swimming Pool">
+                <img class="gallery-image" src="sunbath.jpg" alt="Swimming Pool">
+                <img class="gallery-image" src="pool3.jpg" alt="Swimming Pool">
+                <img class="gallery-image" src="thisishouse.jpg" alt="Hotel">
+                <img class="gallery-image" src="hotel.jpeg" alt="Hotel">
+                <img class="gallery-image" src="pictureofhotels.jpg" alt="Hotel">
+                <img class="gallery-image" src="sunshi.jpg" alt="Sun">
+                <img class="gallery-image" src="treesh.jpg" alt="Sun">
+                <img class="gallery-image" src="sunn.jpg" alt="Sun">
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for image preview -->
+<div id="imageModal" class="modal">
+    <!-- Close Button -->
+    <span class="close" onclick="closeModal()">&times;</span>
+    <!-- Displayed Image -->
+    <img class="modal-content" id="modalImage">
+    <!-- Navigation Buttons -->
+    <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+    <a class="next" onclick="changeImage(1)">&#10095;</a>
+</div>
+
+    <!-- Modal for Enlarged Image -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <footer>
+        <p>&copy; Oceanshore Beach Resort</p>
+    </footer>
+
+    <!-- JavaScript for Modal -->
+    <script>
+        // Get modal and image elements
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImage');
+const closeBtn = document.querySelector('.close'); // Correcting this to the class name of the close button
+let currentIndex = 0;
+const images = document.querySelectorAll('.gallery-image');
+
+// Add click event to all gallery images
+document.querySelectorAll('.gallery-image').forEach((image, index) => {
+    image.addEventListener('click', () => {
+        modal.style.display = 'block';
+        modalImg.src = image.src;
+        currentIndex = index; // Store current index for navigation
+    });
+});
+
+// Close modal when "X" is clicked
+function closeModal() {
+    modal.style.display = 'none';
+}
+
+// Navigation functions for next/previous buttons
+function changeImage(direction) {
+    currentIndex += direction;
+
+    // Loop through images
+    if (currentIndex < 0) {
+        currentIndex = images.length - 1;
+    } else if (currentIndex >= images.length) {
+        currentIndex = 0;
+    }
+
+    modalImg.src = images[currentIndex].src;
+}
+    </script>
+
+</body>
+</html>
+

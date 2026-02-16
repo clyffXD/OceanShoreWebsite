@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Admin Page - Oceanshore Beach Resort</title>
+    <style>
+        /* Ocean-themed colors */
+        body {
+            background: linear-gradient(to bottom right, #e0f7fa, #b2ebf2); /* Light blue gradient background */
+            color: #004d40; /* Dark teal text */
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background-color: #004d40; /* Dark teal header */
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            position: relative; /* For positioning leaves */
+        }
+
+        header ul {
+            list-style-type: none;
+            padding: 0;
+            z-index: 999;
+        }
+
+        header ul li {
+            display: inline;
+            margin: 0 15px;
+            z-index: 999;
+        }
+
+        header ul li a {
+            color: white;
+            text-decoration: none;
+            z-index: 999;
+        }
+
+        header ul li a:hover {
+            text-decoration: underline;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-links {
+            margin-top: 10px;
+        }
+
+        main {
+            flex: 1; /* Allow main to take up remaining space */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .admin {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%; /* Make it responsive */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .admin:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin h2 {
+            text-transform: uppercase;
+            color: #00796b;
+            margin-bottom: 30px;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #004d40;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #00796b;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 6px;
+            transition: border-color 0.3s ease;
+            background-color: #f5f5f5;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #004d40;
+            outline: none;
+        }
+
+        .loginbutton {
+            background: linear-gradient(to right, #00796b, #004d40);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: bold;
+            width: 100%; /* Make button full width */
+        }
+
+        .loginbutton:hover {
+            background: linear-gradient(to right, #005c4f, #003d33);
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #004d40; /* Dark teal footer */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <h1 class="businessname">
+            <a href="home.html" style="text-decoration: none; color: inherit;">
+                Oceanshore Beach Resort
+            </a>
+        </h1>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="home.html"><b>Home</b></a></li>
+                <li><a href="services.html"><b>Services</b></a></li>
+                <li><a href="aboutus.html"><b>About Us</b></a></li>
+                <li><a href="gallery.html"><b>Gallery</b></a></li>
+                <li><a href="FAQ.html"><b>FAQ</b></a></li>
+                <li><a href="adminpage.html"><b>Log in</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="admin">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userName">Username:</label>
+                    <input type="text" name="username" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label for="passWord">Password:</label>
+                    <input type="password" name="password" id="passWord" required>
+                </div>
+                <input class="loginbutton" type="submit" value="Login">
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Oceanshore Beach Resort</p>
+    </footer>
+
+    <script>
+        // Predefined username and password
+        const predefinedUsername = "admin";
+        const predefinedPassword = "admin123";
+
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('userName').value;
+            const password = document.getElementById('passWord').value;
+
+            if (username === predefinedUsername && password === predefinedPassword) {
+                alert("Login successful!");
+                window.location.href = "adminpanel.html"; // Redirect to the admin panel
+            } else {
+                alert("Invalid username or password. Please try again.");
+            }
+        });
+    </script>
+</body>
+
+</html>

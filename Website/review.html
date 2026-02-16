@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceanshore Beach Resort</title>
+    <style>
+        body {
+            background-color: #f4f9f8; /* Soft light teal background */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .reviews {
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 40px auto;
+            max-width: 800px;
+            background: linear-gradient(135deg, #0077b6, #00b4d8); /* Different shades of blue */
+            color: white;
+        }
+
+        .reviews h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .review-form {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .review-form input,
+        .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #00b4d8; /* Lighter blue border */
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #e0f7fa; /* Light teal background */
+        }
+
+        .review-form button {
+            background-color: #0077b6; /* Darker blue button */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s ease-in-out;
+            margin-top: 10px;
+        }
+
+        .review-form button:hover {
+            background-color: #005f8a; /* Darker shade of blue */
+            transform: translateY(-2px);
+        }
+
+        .review-list {
+            margin-top: 20px;
+        }
+
+        .review-item {
+            border: 1px solid #00b4d8; /* Lighter blue border */
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background-color: #b3e0e6; /* Light cyan for reviews */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-item strong {
+            font-size: 1.2rem;
+            color: #0077b6; /* Dark blue for emphasis */
+        }
+
+        footer {
+            background-color: #004d40; /* Dark teal footer */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Add a smooth scrolling effect for the page */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="reviews">
+        <h1>Write your review</h1>
+        <div class="review-form">
+            <input type="text" id="reviewerName" placeholder="Your Name" required>
+            <textarea id="reviewText" placeholder="Write your review here..." required></textarea>
+            <div class="button-container">
+                <button id="submitReview">Leave a Review</button>
+                <button onclick="location.href='aboutus.html'" type="button">Go Back</button>
+            </div>
+        </div>
+
+        <h1>What our Customers say</h1>
+        <div class="review-list" id="reviewList">
+            <!-- Reviews will be displayed here -->
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; Oceanshore Beach Resort</p>
+        </div>
+    </footer>
+
+    <script>
+        const reviewList = document.getElementById('reviewList');
+        const reviewerName = document.getElementById('reviewerName');
+        const reviewText = document.getElementById('reviewText');
+        const submitReview = document.getElementById('submitReview');
+        const backButton = document.getElementById('backButton');
+
+        // Load saved reviews
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+            reviews.forEach(review => {
+                displayReview(review.name, review.text);
+            });
+        }
+
+        // Display individual reviews
+        function displayReview(name, text) {
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            reviewItem.innerHTML = `<strong>${name}</strong><p>${text}</p>`;
+            reviewList.appendChild(reviewItem);
+        }
+
+        // Handle submitting the review
+        submitReview.addEventListener('click', () => {
+            const name = reviewerName.value;
+            const text = reviewText.value;
+
+            if (name && text) {
+                const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+                reviews.push({ name, text });
+                localStorage.setItem('reviews', JSON.stringify(reviews));
+                displayReview(name, text);
+                reviewerName.value = '';
+                reviewText.value = '';
+            } else {
+                alert('Please fill in both fields.');
+            }
+        });
+
+        // Handle going back to the previous page
+        backButton.addEventListener('click', () => {
+            window.history.back(); // Goes back to the previous page in browser history
+        });
+
+        loadReviews();
+    </script>
+
+</body>
+
+</html>
